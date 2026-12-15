@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3D Animated Cyber Login Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#020617;
+    color:white;
+}
+
+/* ===== 3D Background ===== */
+canvas{
+    position:fixed;
+    inset:0;
+    z-index:0;
+}
+
+/* ===== Content ===== */
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    backdrop-filter:blur(8px);
+    padding:50px 60px;
+    border-radius:20px;
+    background:rgba(15,23,42,0.6);
+    box-shadow:0 0 40px #00fff0;
+}
+
+/* ===== Animated Heading ===== */
+h1{
+    font-size:48px;
+    color:#00fff0;
+    min-height:130px;
+    border-right:4px solid #00fff0;
+    padding-right:8px;
+    white-space:pre-line;
+    text-shadow:0 0 10px #00fff0,0 0 30px #00fff0;
+    animation:blink .8s infinite;
+}
+
+@keyframes blink{
+    0%,100%{border-color:transparent;}
+    50%{border-color:#00fff0;}
+}
+
+/* ===== Subtitle ===== */
+p{
+    margin:25px 0 35px;
+    opacity:.85;
+}
+
+/* ===== Button ===== */
+a{
+    display:inline-block;
+    padding:16px 45px;
+    border-radius:40px;
+    background:linear-gradient(135deg,#00fff0,#00cfc4);
+    color:#000;
+    font-weight:bold;
+    text-decoration:none;
+    box-shadow:0 0 30px #00fff0;
+    transition:.4s;
+}
+
+a:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 60px #00fff0;
+}
+
+/* ===== Floating Glow ===== */
+.glow{
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:#00fff0;
+    filter:blur(120px);
+    opacity:.25;
+    animation:float 6s infinite alternate;
+}
+
+.glow.one{top:-60px;left:-60px;}
+.glow.two{bottom:-60px;right:-60px;}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(40px);}
+}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+    h1{font-size:32px;}
+    .container{padding:35px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 3D PARTICLE BACKGROUND -->
+<canvas id="bg"></canvas>
+
+<div class="container">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+
+    <h1 id="heading"></h1>
+    <p>Next-Gen UI • 3D Effects • Premium Animation</p>
+
+    <a href="http://127.0.0.1:5551/HTML%20FILES.HTML/login%20page.html">
+        🔐 Login Now
+    </a>
+</div>
+
+<script>
+/* ===== TYPEWRITER ===== */
+const lines=[
+"🚀 WELCOME TO THE FUTURE OF WEB DESIGN",
+"✨ 3D ANIMATED HEADINGS",
+"🔥 PREMIUM CYBER INTERFACE",
+"🔐 CLICK BELOW TO LOGIN",
+"💙 CREATED BY SHUVAM"
+];
+
+let l=0,c=0;
+const heading=document.getElementById("heading");
+
+function type(){
+    if(l<lines.length){
+        if(c<lines[l].length){
+            heading.innerHTML+=lines[l][c++];
+        }else{
+            heading.innerHTML+="\n";
+            l++; c=0;
+        }
+        setTimeout(type,45);
+    }
+}
+type();
+
+/* ===== 3D PARTICLES ===== */
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+window.addEventListener("resize",()=>{
+    canvas.width=innerWidth;
+    canvas.height=innerHeight;
+});
+
+let particles=[];
+const total=120;
+
+class Particle{
+    constructor(){
+        this.x=Math.random()*canvas.width;
+        this.y=Math.random()*canvas.height;
+        this.z=Math.random()*2;
+        this.dx=(Math.random()-.5)*1.2;
+        this.dy=(Math.random()-.5)*1.2;
+        this.size=Math.random()*2+1;
+    }
+    draw(){
+        ctx.fillStyle=`rgba(0,255,240,${0.3+this.z})`;
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.size+this.z*2,0,Math.PI*2);
+        ctx.fill();
+    }
+    update(){
+        this.x+=this.dx;
+        this.y+=this.dy;
+        if(this.x<0||this.x>canvas.width) this.dx*=-1;
+        if(this.y<0||this.y>canvas.height) this.dy*=-1;
+    }
+}
+
+for(let i=0;i<total;i++) particles.push(new Particle());
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+        p.update();
+        p.draw();
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Futuristic Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    background:#020617;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+}
+
+/* ===== Animated Background ===== */
+.bg{
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%, #00fff033, transparent 40%),
+        radial-gradient(circle at 80% 80%, #38bdf833, transparent 40%);
+    animation:bgmove 8s infinite alternate;
+    z-index:0;
+}
+
+@keyframes bgmove{
+    from{filter:hue-rotate(0deg);}
+    to{filter:hue-rotate(40deg);}
+}
+
+/* ===== Login Box ===== */
+.login-box{
+    position:relative;
+    z-index:1;
+    width:360px;
+    padding:40px 35px;
+    background:rgba(15,23,42,0.75);
+    border-radius:20px;
+    backdrop-filter:blur(12px);
+    box-shadow:
+        0 0 40px rgba(0,255,240,0.35),
+        inset 0 0 20px rgba(0,255,240,0.15);
+    animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(.7);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+.login-box h2{
+    text-align:center;
+    color:#00fff0;
+    margin-bottom:10px;
+    letter-spacing:1px;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:14px;
+    opacity:.8;
+    margin-bottom:25px;
+}
+
+/* ===== Inputs ===== */
+.input-box{
+    position:relative;
+    margin-bottom:22px;
+}
+
+.input-box input{
+    width:100%;
+    padding:14px 14px;
+    border-radius:12px;
+    border:2px solid transparent;
+    outline:none;
+    background:#020617;
+    color:white;
+    font-size:14px;
+    transition:.3s;
+}
+
+.input-box input:focus{
+    border-color:#00fff0;
+    box-shadow:0 0 15px #00fff055;
+}
+
+/* Floating label */
+.input-box label{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:13px;
+    color:#9ca3af;
+    pointer-events:none;
+    transition:.3s;
+    background:#020617;
+    padding:0 6px;
+}
+
+.input-box input:focus + label,
+.input-box input:not(:placeholder-shown) + label{
+    top:-8px;
+    font-size:11px;
+    color:#00fff0;
+}
+
+/* ===== Login Button ===== */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#00fff0,#38bdf8);
+    color:#020617;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 25px #00fff088;
+    transition:.4s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 45px #00fff0;
+}
+
+/* Loading animation */
+button.loading{
+    pointer-events:none;
+    background:#00fff0;
+}
+
+button.loading::after{
+    content:"⏳ Verifying...";
+}
+
+/* ===== Extra Links ===== */
+.links{
+    text-align:center;
+    margin-top:18px;
+    font-size:13px;
+}
+
+.links span{
+    color:#00fff0;
+    cursor:pointer;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:400px){
+    .login-box{width:90%;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="login-box">
+    <h2>AI Secure Login</h2>
+    <div class="subtitle">Next-Gen Authentication System</div>
+
+    <div class="input-box">
+        <input type="email" id="email" placeholder=" " required>
+        <label>Gmail Address</label>
+    </div>
+
+    <div class="input-box">
+        <input type="password" id="password" placeholder=" " required>
+        <label>Password</label>
+    </div>
+
+    <button id="loginBtn" onclick="login()">Login</button>
+
+    <div class="links">
+        <span>Forgot Password?</span> • <span>Create Account</span>
+    </div>
+</div>
+
+<script>
+function login(){
+    const email=document.getElementById("email").value;
+    const pass=document.getElementById("password").value;
+    const btn=document.getElementById("loginBtn");
+
+    if(email===""||pass===""){
+        alert("⚠ Please enter Gmail & Password");
+        return;
+    }
+
+    btn.classList.add("loading");
+    btn.innerText="";
+
+    // Fake AI verification animation
+    setTimeout(()=>{
+        window.location.href="http://127.0.0.1:5551/HTML%20FILES.HTML/name.html";
+    },2000);
+}
+</script>
+
+</body>
+</html>
